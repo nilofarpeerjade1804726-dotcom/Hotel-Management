@@ -1,0 +1,151 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+    "name": "Hotel Management API Collection",
+    "description": "Standardized CRUD integration scenario validation suite for validation and execution checks on endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Booking (Success)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const res = pm.response.json();",
+              "if (res && res.id) {",
+              "    pm.environment.set('booking_id', res.id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"guest_name\": \"Alexander Mercer\",\n  \"email\": \"alex.mercer@example.com\",\n  \"phone\": \"+1-555-0143\",\n  \"room_number\": \"401\",\n  \"room_type\": \"Suite\",\n  \"check_in_date\": \"2026-08-12\",\n  \"check_out_date\": \"2026-08-18\",\n  \"status\": \"Booked\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/bookings",
+          "host": [ "{{base_url}}" ],
+          "path": [ "bookings" ]
+        }
+      }
+    },
+    {
+      "name": "Create Duplicate Email (Expect 409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"guest_name\": \"Duplicate Registry Tracker\",\n  \"email\": \"alex.mercer@example.com\",\n  \"room_number\": \"102\",\n  \"room_type\": \"Standard\",\n  \"check_in_date\": \"2026-09-01\",\n  \"check_out_date\": \"2026-09-05\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/bookings",
+          "host": [ "{{base_url}}" ],
+          "path": [ "bookings" ]
+        }
+      }
+    },
+    {
+      "name": "Create Missing Required Fields (Expect 400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"guest_name\": \"Incomplete Input Request Check\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/bookings",
+          "host": [ "{{base_url}}" ],
+          "path": [ "bookings" ]
+        }
+      }
+    },
+    {
+      "name": "Get All Bookings (Pagination)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/bookings?page=1&limit=5",
+          "host": [ "{{base_url}}" ],
+          "path": [ "bookings" ],
+          "query": [
+            { "key": "page", "value": "1" },
+            { "key": "limit", "value": "5" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get All Bookings (Search)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/bookings?search=Suite",
+          "host": [ "{{base_url}}" ],
+          "path": [ "bookings" ],
+          "query": [
+            { "key": "search", "value": "Suite" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Booking by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/bookings/{{booking_id}}",
+          "host": [ "{{base_url}}" ],
+          "path": [ "bookings", "{{booking_id}}" ]
+        }
+      }
+    },
+    {
+      "name": "Update Booking",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Checked In\",\n  \"room_number\": \"402\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/bookings/{{booking_id}}",
+          "host": [ "{{base_url}}" ],
+          "path": [ "bookings", "{{booking_id}}" ]
+        }
+      }
+    },
+    {
+      "name": "Delete Booking",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/bookings/{{booking_id}}",
+          "host": [ "{{base_url}}" ],
+          "path": [ "bookings", "{{booking_id}}" ]
+        }
+      }
+    }
+  ]
+}
